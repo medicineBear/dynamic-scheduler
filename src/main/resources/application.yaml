@@ -1,3 +1,26 @@
 spring:
   application:
     name: dynamic-scheduler
+task:
+  groups:
+    example:
+      baseTaskId: "example"
+      fixedDelay: 5000
+      common-paras:
+        attribute:
+          - object-name: 1234
+            comman-name: 123455
+            attrs:
+              - name: CollectionCount
+      instances:
+        - params:
+            fileName: "data1.csv"
+            format: "CSV"
+          enabled: true
+        - params:
+            fileName: "data2.json"
+            format: "JSON"
+            data:
+              - test :124
+              - test :1`234
+          enabled: false

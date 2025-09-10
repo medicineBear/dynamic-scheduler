@@ -29,6 +29,7 @@ public class TaskConfigProperties {
 
     @Data
     public static class TaskInstance {
+        private String id;
         private Map<String, Object> params;
         private boolean enabled = true;
 

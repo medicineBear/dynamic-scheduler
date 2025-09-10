@@ -34,6 +34,7 @@ public class TaskRunner {
             task.execute();
         } catch (Exception e) {
             task.onFailure(e);
+            cancelTask(task.getTaskId());
         }
     }
 

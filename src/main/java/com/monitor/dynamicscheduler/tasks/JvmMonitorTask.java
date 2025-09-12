@@ -68,20 +68,24 @@ public class JvmMonitorTask implements ScheduledTask {
                 if (value.containsKey("attrs")) {
                     @SuppressWarnings("unchecked")
                     Map<String, Object> attrs = (Map<String, Object>) value.get("attrs");
-                    List<MBeanInfo.AttributeBean> attributes = new ArrayList<>();
-                    for (Map.Entry<String, Object> attr : attrs.entrySet()) {
-                        @SuppressWarnings("unchecked")
-                        Map<String, String> attrMap = (Map<String, String>) attr.getValue();
-                        MBeanInfo.AttributeBean attributeBean = new MBeanInfo.AttributeBean();
-                        attributeBean.setName(attrMap.getOrDefault("name",""));
-                        attributeBean.setAlias(attrMap.getOrDefault("alias",""));
-                        attributes.add(attributeBean);
-                    }
-
+                    List<MBeanInfo.AttributeBean> attributes = getAttributeBeans(attrs);
                     mBeanInfo.setAttrs(attributes);
                 }
                 this.mBeanInfos.add(mBeanInfo);
             }
         }
+    }
+
+    private List<MBeanInfo.AttributeBean> getAttributeBeans(Map<String, Object> attrs) {
+        List<MBeanInfo.AttributeBean> attributes = new ArrayList<>();
+        for (Map.Entry<String, Object> attr : attrs.entrySet()) {
+            @SuppressWarnings("unchecked")
+            Map<String, String> attrMap = (Map<String, String>) attr.getValue();
+            MBeanInfo.AttributeBean attributeBean = new MBeanInfo.AttributeBean();
+            attributeBean.setName(attrMap.getOrDefault("name",""));
+            attributeBean.setAlias(attrMap.getOrDefault("alias",""));
+            attributes.add(attributeBean);
+        }
+        return attributes;
     }
 }

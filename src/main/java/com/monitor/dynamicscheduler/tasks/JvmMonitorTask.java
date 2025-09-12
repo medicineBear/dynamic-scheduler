@@ -1,11 +1,5 @@
 package com.monitor.dynamicscheduler.tasks;
 
-/**
- * @author Yao.mou
- * @Description
- * @create 2025-09-08 15:06
- */
-
 import com.monitor.dynamicscheduler.model.ScheduledTask;
 import com.monitor.dynamicscheduler.model.TaskDefinition;
 import com.monitor.dynamicscheduler.model.jvmTask.MBeanInfo;
@@ -17,6 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * @author Yao.mou
+ * @Description
+ * @create 2025-09-08 15:06
+ */
 public class JvmMonitorTask implements ScheduledTask {
     private static final Logger logger = LoggerFactory.getLogger(JvmMonitorTask.class);
     private final TaskDefinition definition;
